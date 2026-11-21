@@ -1,3 +1,4 @@
+import CommunityEntry from '../components/CommunityEntry'
 import FirstUseGuide from '../components/FirstUseGuide'
 import { withoutGuideParameter } from '../utils/firstUseGuide'
 import WelcomeBack from '../components/WelcomeBack'
@@ -53,6 +54,7 @@ export default function Today({ user, profile }) {
       />
 
       <SmallSteps userId={user.id} goals={profile.goals} timezone={profile.timezone} />
+      <CommunityEntry />
 
       <section id="today-next" className="today-goals-row" aria-labelledby="next-title">
         <div className="today-goals-heading">

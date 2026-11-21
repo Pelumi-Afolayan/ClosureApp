@@ -1,3 +1,4 @@
+import CommunityLeaveSettings from '../components/CommunityLeaveSettings'
 import GettingStartedSettings from '../components/GettingStartedSettings'
 import { destinationAfterOnboarding } from '../utils/firstUseGuide'
 import DataOwnership from '../components/DataOwnership'
@@ -199,6 +200,7 @@ export default function Onboarding({ user, profile, onComplete, onSupport }) {
       {profile?.onboarding_complete && <NotificationSettings userId={user.id} timezone={profile.timezone} />}
       {profile?.onboarding_complete && <p className="settings-privacy-link"><Link to="/closing">I feel ready to close this chapter</Link></p>}
       {profile?.onboarding_complete && <GettingStartedSettings />}
+      {profile?.onboarding_complete && <CommunityLeaveSettings />}
       <ThemeSettings />
       <InstallSettings />
       <p className="settings-privacy-link"><Link to="/privacy">Your privacy</Link></p>

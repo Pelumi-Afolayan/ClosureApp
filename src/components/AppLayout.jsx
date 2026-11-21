@@ -1,7 +1,8 @@
+import { useCommunity } from '../hooks/useCommunity'
 import SupportButton from './SupportButton'
 import { useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
-import { BookHeart, BookOpen, CalendarDays, Leaf, LogOut, PenLine, Settings, ShieldCheck, Sun, UserRound, X } from 'lucide-react'
+import { BookHeart, BookOpen, CalendarDays, HeartHandshake, Leaf, LogOut, PenLine, Settings, ShieldCheck, Sun, UserRound, X } from 'lucide-react'
 import '../styles/AppLayout.css'
 
 const navigation = [
@@ -16,6 +17,7 @@ const navigation = [
 const mobileNavigation = navigation.filter(({ to }) => to !== '/journal?type=unsent_letter')
 
 function AccountLinks({ email, onNavigate, onSupport }) {
+  const community = useCommunity()
   const { pathname } = useLocation()
 
   return (
@@ -28,6 +30,9 @@ function AccountLinks({ email, onNavigate, onSupport }) {
           Mood history
         </Link>
       </div>
+      {community?.visible && <Link to="/community" onClick={onNavigate} aria-current={pathname === '/community' ? 'page' : undefined}>
+        <HeartHandshake size={18} aria-hidden="true" />Community
+      </Link>}
       <SupportButton onClick={onSupport} />
       <Link to="/onboarding" onClick={onNavigate}>
         <Settings size={16} aria-hidden="true" />
@@ -46,7 +51,7 @@ export default function AppLayout({ user, onSupport }) {
   const accountDialogRef = useRef(null)
   const [accountOpen, setAccountOpen] = useState(false)
   const lettersSelected = new URLSearchParams(location.search).get('type') === 'unsent_letter'
-  const accountSelected = ['/onboarding', '/sign-out', '/mood'].includes(location.pathname)
+  const accountSelected = ['/onboarding', '/sign-out', '/mood', '/community'].includes(location.pathname)
 
   useEffect(() => {
     accountDialogRef.current?.close()

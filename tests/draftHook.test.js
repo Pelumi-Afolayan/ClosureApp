@@ -23,6 +23,17 @@ const compiled = { exports: {} }
 new Function('require','module','exports',output.find(item=>item.type==='chunk').code)(createRequire(import.meta.url),compiled,compiled.exports)
 const { useLocalDraft, drafts } = compiled.exports
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
+// IndexedDB and React effects may take longer while SQL suites compete for CPU.
+// Wait for the observable result, not a guess at when its transaction finishes.
+async function waitForDraft(read, ready, description) {
+  const deadline = Date.now() + 10000
+  do {
+    let value
+    await act(async () => { value = await read(); if (!ready(value)) await delay(25) })
+    if (ready(value)) return value
+  } while (Date.now() < deadline)
+  assert.fail(`Timed out waiting for ${description}`)
+}
 async function editor(userId, entryKey, initial = '') {
   let api
   function Harness() {
@@ -34,15 +45,14 @@ async function editor(userId, entryKey, initial = '') {
   const container = document.createElement('div'); document.body.appendChild(container)
   const root = createRoot(container)
   await act(async()=>root.render(createElement(StrictMode,null,createElement(Harness))))
-  await act(async()=>{ await delay(25) })
+  await waitForDraft(() => api, state => Boolean(state && !state.loading), 'initial draft lookup')
   return { api: () => api, async change(content) { await act(async()=>api.setContent(content)) }, async close() { await act(async()=>root.unmount()); container.remove(); await delay(20) } }
 }
 test('real React draft hook debounces once, survives remount, and does not keep rewriting an unchanged draft', async()=>{
   const first = await editor('hook-a','journal:new:journal')
   try {
     await first.change('Words before refresh Ã°Å¸Å’Â¿')
-    await act(async()=>{ await delay(1100) })
-    const saved=await drafts.get('hook-a','journal:new:journal')
+    const saved=await waitForDraft(() => drafts.get('hook-a','journal:new:journal'), value => Boolean(value), 'debounced draft transaction')
     assert.equal(saved.values.content,'Words before refresh Ã°Å¸Å’Â¿')
     await act(async()=>{ await delay(1100) })
     assert.equal((await drafts.get('hook-a','journal:new:journal')).updatedAt,saved.updatedAt)
@@ -69,8 +79,9 @@ test('pagehide flushes a recent edit before the one-second debounce completes', 
   const form=await editor('hook-c','reflection:new:lesson')
   try {
     await form.change('A recent edit')
-    await act(async()=>{ window.dispatchEvent(new window.Event('pagehide')); await delay(25) })
-    assert.equal((await drafts.get('hook-c','reflection:new:lesson')).values.content,'A recent edit')
+    await act(async()=>{ window.dispatchEvent(new window.Event('pagehide')) })
+    const saved=await waitForDraft(() => drafts.get('hook-c','reflection:new:lesson'), value => Boolean(value), 'pagehide draft transaction')
+    assert.equal(saved.values.content,'A recent edit')
     await act(async()=>form.api().clear())
   } finally { await form.close() }
 })

@@ -18,7 +18,7 @@ Fill in `.env.local` privately with your Supabase project URL and **publishable*
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open `http://127.0.0.1:5173`. Keep that terminal open. Ctrl+C stops it. Strict-port mode reports an occupied port instead of silently switching to another projectâ€™s port. Configure Supabase Auth redirects for the exact origin you use; Google/email auth needs a connection. This repository does not launch a background server.
+Open `http://127.0.0.1:5173`. Keep that terminal open. Ctrl+C stops it. Strict-port mode reports an occupied port instead of silently switching to another project’s port. Configure Supabase Auth redirects for the exact origin you use; Google/email auth needs a connection. This repository does not launch a background server.
 
 ## Backend order
 
@@ -26,14 +26,15 @@ Use `supabase/SCHEMA-SETUP.md` for details. On a **fresh** Supabase project, run
 
 1. `20261110_base_schema.sql`
 2. `20261111_activity_streaks.sql`
-3. `20261112_push_reminders.sql` â€” fresh-project migration; do not rerun on an existing table.
+3. `20261112_push_reminders.sql` — fresh-project migration; do not rerun on an existing table.
 4. `20261113_reminder_lifecycle.sql`
 5. `20261114_reflections.sql`
 6. `20261115_account_deletion.sql`
 7. `20261115_celebration_preferences.sql`
 8. `20261116_looking_forward.sql`
+9. `20261117_no_contact_past_days.sql`
 
-For an existing project, apply only missing migrations after reviewing them. Do not recreate tables. The last migration expands the existing reflection-kind constraint without introducing a new table. It keeps owner RLS, timestamps and cascade deletion.
+For an existing project, apply only missing migrations after reviewing them. Do not recreate tables. The looking-forward migration expands the reflection-kind constraint; the past-days migration adds the narrow owner-scoped no-contact confirmation function. Neither creates a new table.
 
 Run entire `supabase/tests/privacy.sql`, `activity_privacy.sql`, `reminders.sql`, and `account_deletion.sql` on a disposable test project after all migrations. Read their fixture requirements. Leave final ROLLBACK statements intact. Local `npm test` already runs these real SQL files in isolated embedded PostgreSQL with a minimal mocked Auth surface; that is not a live Supabase test.
 
@@ -83,3 +84,11 @@ A first onboarding save opens a skippable three-step tour on Today. Settings →
 Set `VITE_FEEDBACK_FORM_URL` to your public HTTPS feedback form URL in `.env.local` and the hosting environment, then rebuild. Without a valid URL Settings honestly shows that the form is unavailable. The link opens a new tab with no referrer and never appends account identifiers, moods, writing, device information or logs. The external form has its own privacy settings: consider disabling email collection/sign-in requirements, avoid private-writing questions, and test it before publishing.
 
 Suggested form fields: What were you trying to do? What felt confusing or did not work? What would you improve? Keep answers optional and include: Please do not share passwords or private journal entries.
+
+## Community stages A–C (not launched)
+
+The optional anonymous-encouragement backend, member screens and moderator console are implemented. Community starts disabled and has not been verified online. Follow [COMMUNITY-SETUP.md](COMMUNITY-SETUP.md) for all three migrations, rollback SQL suites, retention-job installation and manual checks on a separate test project. [MODERATION-GUIDELINES.md](MODERATION-GUIDELINES.md) contains the proposed operating procedure. Do not enable it for real users until online checks, staffed review, verified Support resources and owner launch decisions are complete. No production migrations or scheduled job were applied by this work.
+
+## Version 1 release and final local rehearsal
+
+See [V1-RELEASE-CHECKLIST.md](V1-RELEASE-CHECKLIST.md) for completed work and remaining owner/device checks. A second hosted project is not required: [supabase/LOCAL-TESTING.md](supabase/LOCAL-TESTING.md) prepares Docker as the final technical task. `npm run prepare:local-test` stages isolated copies without starting anything; after Docker and a private `.env.community-test.local` are ready, **you** run `npm run dev:local-test`. Its explicit test mode refuses a hosted backend or secret key. Normal `npm run dev` and production builds keep their existing environment.

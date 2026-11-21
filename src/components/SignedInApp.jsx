@@ -1,3 +1,6 @@
+import CommunityProvider from './CommunityProvider'
+import Community from '../pages/Community'
+import Moderation from '../pages/Moderation'
 import MoodHistory from '../pages/MoodHistory'
 import Closing from '../pages/Closing'
 import NotFound from '../pages/NotFound'
@@ -123,9 +126,11 @@ export default function SignedInApp({ user }) {
     <UrgeSessionProvider key={user.id} userId={user.id}>
       <Routes>
         <Route element={profile?.onboarding_complete ? (
-          <ActivityProvider key={`${user.id}:${profile.timezone}`} userId={user.id} timezone={profile.timezone}>
-            <AppLayout user={user} onSupport={openSupport} />
-          </ActivityProvider>
+          <CommunityProvider key={user.id}>
+            <ActivityProvider key={`${user.id}:${profile.timezone}`} userId={user.id} timezone={profile.timezone}>
+              <AppLayout user={user} onSupport={openSupport} />
+            </ActivityProvider>
+          </CommunityProvider>
         ) : undefined}>
           <Route
             path="/onboarding"
@@ -191,6 +196,8 @@ export default function SignedInApp({ user }) {
             element={profile?.onboarding_complete ? <UrgeFlow user={user} /> : <Navigate to="/onboarding" replace />}
           />
 
+          <Route path="/moderation" element={profile?.onboarding_complete ? <Moderation key={user.id} /> : <Navigate to="/onboarding" replace />} />
+          <Route path="/community" element={profile?.onboarding_complete ? <Community /> : <Navigate to="/onboarding" replace />} />
           <Route path="/closing" element={profile?.onboarding_complete ? <Closing user={user} profile={profile} /> : <Navigate to="/onboarding" replace />} />
           <Route path="/sign-out" element={<SignOut userId={user.id} />} />
         </Route>

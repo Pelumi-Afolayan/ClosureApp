@@ -28,3 +28,6 @@ dist-ssr
 .env.*
 !.env.example
 .env.local
+
+# Disposable local Supabase workspace (never commit test data or local secrets)
+.closure-local-test/

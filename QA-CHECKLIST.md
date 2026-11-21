@@ -37,12 +37,15 @@ Status: local automated tests run separately. Every unchecked item below still n
 ## Privacy and data ownership
 - [ ] Welcome and Settings privacy links work; wording matches actual storage/admin access and no end-to-end encryption claim.
 - [ ] Markdown/JSON export includes all rows, Unicode/line breaks, six reflection kinds, preference and activity dates; filenames contain date, not a name; no tokens/push keys are exported.
-- [ ] Disposable account deletion rejects incomplete confirmation, forged/missing JWT and body-supplied IDs. Real disposable deletion removes Auth plus all eight owner tables; an unrelated test account remains intact.
-- [ ] Run all `supabase/tests/*.sql` on a separate test project, after all migrations. Record each result below, preserve ROLLBACK, never substitute real user IDs in the deletion test.
+- [ ] Disposable account deletion rejects incomplete confirmation, forged/missing JWT and body-supplied IDs. Real disposable deletion removes Auth plus every owner-linked personal and Community table; an unrelated test account remains intact.
+- [ ] Run all `supabase/tests/*.sql` in the isolated local Docker database (or a disposable hosted test project), after all migrations. Record each result below, preserve ROLLBACK, never substitute real user IDs in the deletion test.
   - privacy.sql: ____________________
   - activity_privacy.sql: ____________________
   - reminders.sql: ____________________
   - account_deletion.sql: ____________________
+  - community_privacy.sql: ____________________
+  - community_member_api.sql: ____________________
+  - community_moderation.sql: ____________________
 
 ## PWA and design
 - [ ] Follow every desktop/phone step in PWA-VERIFICATION.md. Check cache contents manually: public files only, no navigation/private API responses.
@@ -56,3 +59,7 @@ Status: local automated tests run separately. Every unchecked item below still n
 - [ ] Keyboard, focus order, labels, dialog focus/Escape, reduced motion and screen-reader status notices are usable.
 - [ ] Record Lighthouse Mobile reports (Performance/Accessibility/Best Practices/SEO) and issues without presenting unrun scores as passes.
 - [ ] Test real scheduled push, revoked permission, late registration, logout and account switching. All notification text remains generic.
+
+## Release order
+
+See `V1-RELEASE-CHECKLIST.md` for completed automated/browser-fixture checks and honest remaining items. Docker setup plus the Community integration rehearsal is the final technical task; use `supabase/LOCAL-TESTING.md`. Do not mark these manual boxes passed from synthetic browser/SQL tests alone.

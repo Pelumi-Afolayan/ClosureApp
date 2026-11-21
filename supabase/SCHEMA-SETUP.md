@@ -61,7 +61,7 @@ npm test
 npm run lint
 ```
 
-`tests/schema.test.js` executes the actual migration SQL in PGlite (embedded PostgreSQL), with a minimal **test-only** substitute for Supabase's auth roles/users/uid function. It verifies fresh setup in order, all three SQL privacy scripts, repeat application/data preservation, owner access, forged inserts/transfers, old broad-policy protection, timestamps, unique/check constraints, auth-user delete cascades, missing defaults/timestamps/constraints and atomic rollback for incompatible schemas/NULLs.
+`tests/schema.test.js` executes the actual migration SQL in PGlite (embedded PostgreSQL), with a minimal **test-only** substitute for Supabase's auth roles/users/uid function. It verifies fresh setup in order, the repository SQL privacy suites, repeat application/data preservation, owner access, forged inserts/transfers, old broad-policy protection, timestamps, unique/check constraints, auth-user delete cascades, missing defaults/timestamps/constraints and atomic rollback for incompatible schemas/NULLs.
 
 These tests use synthetic accounts in memory. They never connect to the live Supabase database or delete a real auth user. Passing them does not verify the existing project's exact schema, live Auth provider settings, emails, Edge Function deployment or remote push delivery. Run the SQL suites in the target Supabase project as well.
 
@@ -84,3 +84,18 @@ Run the entire `20261116_looking_forward.sql` after earlier migrations and befor
 ## Past no-contact days on an existing project
 
 Run only the new `20261117_no_contact_past_days.sql` file in SQL Editor, as a whole. It creates a narrow function and does not rewrite existing records. The function derives its owner from auth.uid(), validates all dates before any insertion, rejects future/non-finite/null dates, deduplicates, and inserts only caller-owned rows. It has an empty search_path and no dynamic SQL. The existing direct-insert RLS restriction remains today-only. No new table or absence reasons are stored. Run `supabase/tests/activity_privacy.sql` afterward; fixtures roll back.
+
+## Optional Community stage A (disabled)
+
+After the core migrations, run the whole `migrations/20261118_community_stage_a.sql` file on a test project, then the rollback-based `tests/community_privacy.sql`. See `../COMMUNITY-SETUP.md` for owner/moderator setup, grants, API contract and live-test boundaries. This optional feature starts disabled. Stages B and C now exist; live verification and launch requirements still need completing before real users can participate. All community account links cascade on account deletion. Private operational rate-limit/ban metadata survives leaving as described in that setup guide.
+
+## Community stage B follow-up (still disabled)
+
+After `20261118_community_stage_a.sql`, run `20261119_community_member_api.sql` in full. This adds skip/another RPCs and the caller's joined-state boolean, without changing the feature switch or table grants. If rerunning stage A, rerun this follow-up afterward. Run `tests/community_privacy.sql` and `tests/community_member_api.sql` as full rollback scripts in a test project. The member screens now exist. Apply stage C next; launch checks are still required before enabling real users. See `../COMMUNITY-SETUP.md` for manual scenarios.
+
+
+## Community stage C (still disabled)
+
+After stage A and `20261119_community_member_api.sql`, run `20261120_community_moderation.sql` in full. It fixes queue completion/report handling, adds identity-free moderator statistics and a private retention function. It does not enable Community or install pg_cron. Rerunning stage A requires rerunning B and C afterward. Run all three `community_*.sql` suites on an isolated test project; local `tests/schema.test.js` also executes the migration sequence and these suites.
+
+After testing, enable Supabase Cron and run `supabase/community-retention-schedule.sql` as the SQL Editor owner. Full schedule, monitoring, moderator role assignment and manual rehearsal instructions are in `../COMMUNITY-SETUP.md`; staffing/urgent procedures are in `../MODERATION-GUIDELINES.md`. Do not install or enable Community on production until the owner completes those launch checks.

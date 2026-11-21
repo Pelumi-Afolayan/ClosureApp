@@ -19,10 +19,19 @@ export default function Privacy({ signedIn = false }) {
           <p>The app is designed to let each signed-in person access their own saved data. Other people using Closure cannot browse your writing through the app.</p>
           <p>Your writing is not end-to-end encrypted. That means it is not locked with a key that only you hold. People with the appropriate backend administrator permissions can access saved data, including writing. Closure does not promise that only you can read it.</p>
         </section>
+        <section aria-labelledby="privacy-community">
+          <h2 id="privacy-community">If you choose Community</h2>
+          <p>Community is optional. It shares only the fresh messages you type there, never your journals, letters, moods, story or saved reflections. We save your messages, guideline and adult confirmation, reports and hide choices. Custom messages are reviewed by people before sharing; exact, approved preset phrases can appear immediately.</p>
+          <p>Other members and app moderators are not shown who wrote a message. They cannot open a writer’s profile or contact them through Community. Your own words could still identify you or someone else, so leave out names and contact details. The service operator can technically access ownership and message text in the database. This is not end-to-end encrypted or a guarantee that text cannot identify its writer.</p>
+          <p>Members see only broad day labels. Moderators see message age, report counts and parent-message context to review safely, but no author identities. Community does not send notifications. Urgent messages stay unshared; the writer is offered Support. Community is not monitored emergency support, and no automatic emergency contact is made.</p>
+          <p>Leave community in Settings deletes your membership and all the messages you wrote, including replies linked to deleted posts. It also removes your reports and hide choices. Minimal sending records enforce daily limits and are removed by the next scheduled cleanup after 48 hours. An active ban remains until expiry or account deletion. Permanent bans remain until account deletion. These limits depend on the operator running the scheduled cleanup.</p>
+          <p>Rejected messages are removed 30 days after review, resolved reports after 90 days and moderation audit records, including reason codes, after 12 months by the scheduled cleanup. Approved, hidden, urgent and pending messages, and unresolved reports, have no automatic expiry; you can delete your posts or leave. Account deletion removes your Community data too. Provider-managed backups and logs are outside these live-data deletion promises.</p>
+          <p>The current Download my data file covers personal app data and does not include Community messages. Copy any of your Community words you want to keep before deleting or leaving. Community messages are not saved in an offline cache or as device drafts.</p>
+        </section>
         <section aria-labelledby="privacy-reminders">
           <h2 id="privacy-reminders">Notifications stay general</h2>
           <p>Closure reminder notifications use fixed, general text. They never include your name, moods, notes, writing, no-contact reasons or counts. Your browser or device may still show the Closure app name or icon on a lock screen.</p>
-          <p>Reminders are optional and apply to the device where you enable them. You can turn them off in Settings or your browser. Signing out tries to remove that deviceâ€™s reminder registration. If it cannot finish, you can block notifications in your browser. Delivery can be delayed.</p>
+          <p>Reminders are optional and apply to the device where you enable them. You can turn them off in Settings or your browser. Signing out tries to remove that device’s reminder registration. If it cannot finish, you can block notifications in your browser. Delivery can be delayed.</p>
         </section>
         <section aria-labelledby="privacy-choice">
           <h2 id="privacy-choice">Take a copy or leave</h2>

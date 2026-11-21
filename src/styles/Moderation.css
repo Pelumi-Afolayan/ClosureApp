@@ -1,0 +1,10 @@
+.moderation-page > .page-container > * + * { margin-top: var(--space-24); }
+.moderation-page > .page-container > .notice--empty { margin: 0; }
+.moderation-summary { display: flex; flex-wrap: wrap; gap: var(--space-24); padding: var(--space-24); background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius-md); }
+.moderation-summary p { margin: 0; }
+.moderation-card:focus-visible { outline: 2px solid var(--sage-600); outline-offset: 4px; }
+.moderation-procedure summary { cursor: pointer; min-height: 44px; }
+.moderation-parent { display: grid; gap: var(--space-8); padding: var(--space-16); border-left: 2px solid var(--border-field); }
+.moderation-parent p { color: var(--text-muted); font-size: var(--text-small); }
+.moderation-confirm-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+.moderation-focus:focus { outline: none; }

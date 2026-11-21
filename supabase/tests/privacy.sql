@@ -1,3 +1,4 @@
+-- Community table/function ownership is additionally verified in community_privacy.sql, community_member_api.sql and community_moderation.sql.
 -- Closure privacy checks. Run the ENTIRE file in Closure's Supabase SQL Editor.
 -- Run after all migrations in SCHEMA-SETUP.md.
 -- Requires at least two existing accounts. Uses the two oldest accounts.

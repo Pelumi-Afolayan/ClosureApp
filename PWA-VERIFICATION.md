@@ -31,7 +31,7 @@ These are instructions, not claims that a device/browser audit was performed. Th
 
 1. Use a production build, not Vite development. Open DevTools > Lighthouse; run Mobile Navigation audits for Performance, Accessibility, Best Practices and SEO. Export the report and record date, browser version, URL and build identifier.
 2. Current Lighthouse has no general PWA category. Separately inspect Application > Manifest, Service Workers and Cache Storage; do not treat a Lighthouse score as proof of offline/privacy or push functionality.
-3. Manifest: name Closure, standalone display, start URL `/`, scope `/`, any and maskable PNG icons at 192/512, New journal entry and No contact shortcuts. Preview maskable safe areas. Theme colour starts as paper; runtime dark mode updates the HTML meta colour.
+3. Manifest: name Closure, standalone display, start URL `/`, scope `/`, any and maskable PNG icons at 192/512, New journal entry and No contact shortcuts. Preview maskable safe areas. The installed OS splash starts with the fixed dark-green manifest colour; the early saved/system theme and runtime updates control the page/browser meta colour.
 4. Use Rendering > Emulate CSS prefers-color-scheme and prefers-reduced-motion. Check keyboard focus, modal close/Escape, 200% zoom, 320px width, long names and long writing. Automated token-pair contrast checks pass, but actual rendered/focus-state accessibility still requires inspection.
 
 ## Real phone
