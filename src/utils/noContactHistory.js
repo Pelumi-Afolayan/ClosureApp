@@ -41,3 +41,22 @@ export function confirmationDaysEndingOn(count, end, today) {
   const start = new Date(new Date(`${end}T12:00:00Z`).getTime() - (Number(count) - 1) * 86400000).toISOString().slice(0, 10)
   return confirmationDateRange(start, end, today)
 }
+
+// Confirmed progress is retained even when visits or confirmations have gaps.
+export function confirmedNoContactProgress(dates, today) {
+  const confirmed = validActivityDate(today)
+    ? new Set(dates.filter(date => validActivityDate(date) && date <= today)) : new Set()
+  return { total: confirmed.size, recordedToday: confirmed.has(today) }
+}
+
+// Offer only dates after the latest earlier confirmation, never before their
+// known history. Today's confirmation must not conceal yesterday's gap.
+export function missingNoContactDates(dates, today) {
+  if (!validActivityDate(today)) return []
+  const previous = dates.filter(date => validActivityDate(date) && date < today).sort().at(-1)
+  if (!previous) return []
+  const start = new Date(`${previous}T12:00:00Z`).getTime() + 86400000
+  const yesterday = new Date(`${today}T12:00:00Z`).getTime() - 86400000
+  const count = Math.min(366, Math.max(0, Math.round((yesterday - start) / 86400000) + 1))
+  return Array.from({ length: count }, (_, index) => new Date(start + index * 86400000).toISOString().slice(0, 10))
+}

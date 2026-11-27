@@ -72,6 +72,7 @@ export default function NotificationSettings({ userId, timezone }) {
       {!supported ? <p>Push notifications are not available in this browser. On iPhone, add Closure to your Home Screen and open it there.</p>
         : !pushConfigured ? <p>Reminders are waiting for the server setup. No notification permission will be requested yet.</p>
         : <>
+          <p role="status">{busy ? 'Checking reminder settings…' : enabled ? 'Reminders are on for this device.' : 'Reminders are off for this device. Enable them below if you would like a reminder.'}</p>
           <label htmlFor="reminder-time">Remind me at</label>
           <input id="reminder-time" type="time" value={time} disabled={busy} onChange={(event) => setTime(event.target.value)} />
           <p className="reminder-small">Time in {timezone || 'your saved profile timezone'}. This setting applies to this device. Delivery can be delayed by your browser or connection. Logging out tries to turn reminders off on this device. You can also block notifications in your browser.</p>

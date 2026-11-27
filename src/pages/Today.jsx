@@ -1,7 +1,7 @@
 import CommunityEntry from '../components/CommunityEntry'
 import FirstUseGuide from '../components/FirstUseGuide'
 import { withoutGuideParameter } from '../utils/firstUseGuide'
-import WelcomeBack from '../components/WelcomeBack'
+import NoContactCatchUp from '../components/NoContactCatchUp'
 import SupportButton from '../components/SupportButton'
 import SmallSteps from '../components/SmallSteps'
 import PageHeader from '../components/PageHeader'
@@ -45,7 +45,7 @@ export default function Today({ user, profile }) {
         )}
       />
 
-      <WelcomeBack />
+      <NoContactCatchUp />
 
       <DailyEncouragement
         userId={user.id}

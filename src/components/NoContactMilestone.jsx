@@ -41,7 +41,7 @@ export default function NoContactMilestone({ tracker, showCelebrations = true })
           <p>A moment to celebrate</p>
           <h2 id="milestone-title">{milestoneLabel(milestone)} of no contact.</h2>
           <p>{message}</p>
-          <p className="milestone-note">Based on your consecutive confirmed days. A gap never takes away the effort you have already made.</p>
+          <p className="milestone-note">Based on all your confirmed no-contact days. Time away from the app does not remove them.</p>
         </div>
       </dialog>
     </>

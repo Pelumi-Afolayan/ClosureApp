@@ -172,3 +172,10 @@
     font-size: var(--text-small);
   }
 }
+
+.no-contact-catch-up__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}

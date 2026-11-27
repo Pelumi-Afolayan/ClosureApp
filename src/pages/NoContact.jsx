@@ -51,9 +51,9 @@ export default function NoContact({ user, profile }) {
       <details className="no-contact-guidance">
         <summary>How this works</summary>
         <p>
-          Each confirmed date counts once. Consecutive confirmed dates build your streak.
-          A date without a confirmation leaves a gap; it doesn’t tell us whether contact happened.
-          Welcome back whenever you return. There’s nothing you need to catch up on.
+          Each confirmed date counts once toward your total. Your confirmed days stay recorded when you take time away.
+          An unconfirmed date does not add to the total; it doesn’t tell us whether contact happened.
+          Welcome back whenever you return. You can confirm past days whenever you choose.
         </p>
         <p>This tracker follows your confirmations. It does not read your messages or monitor contact.</p>
       </details>

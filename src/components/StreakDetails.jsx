@@ -1,3 +1,4 @@
+import NoContactCatchUp from './NoContactCatchUp'
 import PastNoContactDays from './PastNoContactDays'
 import NoContactMilestone from './NoContactMilestone'
 import { Check } from 'lucide-react'
@@ -26,7 +27,7 @@ export default function StreakDetails({ tracker, kind, timezone, showCelebration
   return (
     <>
       <p className="streak-summary">
-        {days > 0 ? `${countLabel} ${noContact ? 'of no contact' : 'in a row'}` : noContact ? 'One day at a time' : 'Welcome back'}
+        {days > 0 ? `${countLabel} ${noContact ? 'of confirmed no contact' : 'in a row'}` : noContact ? 'One day at a time' : 'Welcome back'}
       </p>
       <p className="streak-note">
         {noContact
@@ -50,7 +51,7 @@ export default function StreakDetails({ tracker, kind, timezone, showCelebration
         ))}
       </ol>
 
-      {tracker.longest > days && <p className="streak-longest">Longest: {tracker.longest} {tracker.longest === 1 ? 'day' : 'days'}</p>}
+      {!noContact && tracker.longest > days && <p className="streak-longest">Longest: {tracker.longest} {tracker.longest === 1 ? 'day' : 'days'}</p>}
       {noContact && (
         <div className="no-contact-confirmation">
           <Button
@@ -64,6 +65,7 @@ export default function StreakDetails({ tracker, kind, timezone, showCelebration
           <Notice variant="success">{tracker.message}</Notice>
         </div>
       )}
+      {noContact && <NoContactCatchUp />}
       {noContact && <PastNoContactDays tracker={tracker} />}
       {noContact && <NoContactMilestone tracker={tracker} showCelebrations={showCelebrations} />}
       <p className="streak-timezone">Days are counted in {timezone}.</p>

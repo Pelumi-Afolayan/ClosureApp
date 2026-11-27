@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { getLocalDate } from '../utils/dates'
+import { confirmedNoContactProgress } from '../utils/noContactHistory'
 import { calculateStreaks } from '../utils/streaks'
 import { confirmNoContactDates, confirmNoContact, getActivityDates, recordAppVisit } from '../services/activityService'
 
@@ -162,13 +163,14 @@ export default function useDailyActivity(kind, userId, timezone) {
   }
 
   const counts = today ? calculateStreaks(state.dates, today) : null
+  const confirmed = confirmedNoContactProgress(state.dates, today)
 
   return {
     today,
     dates: state.dates,
     loading,
     error: !today ? 'We couldn’t read your timezone. Please open Settings and save your profile again.' : loading ? '' : state.error,
-    current: counts?.currentStreak || 0,
+    current: kind === 'noContact' ? confirmed.total : counts?.currentStreak || 0,
     longest: counts?.longestStreak || 0,
     recordedToday: counts?.checkedInToday || false,
     saving,

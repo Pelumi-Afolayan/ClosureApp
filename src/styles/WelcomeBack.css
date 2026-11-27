@@ -1,0 +1,41 @@
+.welcome-back-dialog {
+  width: min(36rem, calc(100% - var(--space-32)));
+  max-height: calc(100dvh - var(--space-32));
+  margin: auto;
+  padding: var(--space-32);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+}
+.welcome-back-dialog::backdrop { background: var(--backdrop); }
+.welcome-back-dialog > * + * { margin-top: var(--space-16); }
+.welcome-back-dialog h2 { font-size: var(--text-page-title); font-weight: 400; }
+.welcome-back-dialog p { line-height: 1.7; }
+.welcome-back-eyebrow, .welcome-back-small { font-size: var(--text-small); color: var(--text-muted); }
+.welcome-back-confirmations { display: grid; gap: var(--space-16); padding: 0; border: 0; }
+.welcome-back-confirmations legend { margin-bottom: var(--space-16); }
+.welcome-back-confirmations label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  min-height: 48px;
+  padding: var(--space-16);
+  border: 1px solid var(--border-field);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.welcome-back-confirmations label:has(input:checked) { background: var(--sage-100); }
+.welcome-back-confirmations input { width: 24px; height: 24px; flex-shrink: 0; accent-color: var(--sage-600); }
+.welcome-back-confirmations small { display: block; margin-top: var(--space-8); font-size: var(--text-small); color: var(--text-muted); }
+.welcome-back-actions, .welcome-back-reason-choices { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); }
+.welcome-back-reason summary { padding-block: var(--space-8); min-height: 44px; cursor: pointer; }
+.welcome-back-reason-choices { margin-block: var(--space-16); gap: var(--space-8); }
+.welcome-back-reason-choices button { min-height: 44px; padding: var(--space-8) var(--space-16); border: 1px solid var(--border-field); border-radius: var(--radius-sm); }
+.welcome-back-reason-choices button[aria-pressed="true"] { background: var(--sage-100); }
+@media (max-width: 540px) {
+  .welcome-back-dialog { padding: var(--space-24); }
+  .welcome-back-actions { align-items: stretch; flex-direction: column; }
+}

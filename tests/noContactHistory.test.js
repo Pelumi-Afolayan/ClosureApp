@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validActivityDate, normalizeConfirmationDates, hasVisitGap, confirmationDateRange, confirmationDaysEndingOn } from '../src/utils/noContactHistory.js'
+import { confirmedNoContactProgress, missingNoContactDates, validActivityDate, normalizeConfirmationDates, hasVisitGap, confirmationDateRange, confirmationDaysEndingOn } from '../src/utils/noContactHistory.js'
 import { createActivityService } from '../src/utils/activityRequests.js'
 import { calculateStreaks } from '../src/utils/streaks.js'
 
@@ -71,4 +71,34 @@ test('consecutive-day count includes the chosen end date, validates whole number
   }
   assert.throws(() => confirmationDaysEndingOn('2', '2026-11-18', '2026-11-17'))
   assert.throws(() => confirmationDaysEndingOn('2', '0001-01-01', '2026-11-17'))
+})
+
+
+test('24 confirmed days survive missed visits; catch-up and today bring them to 25 and 26', () => {
+  const history = confirmationDaysEndingOn(24, '2026-11-22', '2026-11-24')
+  assert.equal(confirmedNoContactProgress(history, '2026-11-24').total, 24)
+  assert.deepEqual(missingNoContactDates(history, '2026-11-24'), ['2026-11-23'])
+  const caughtUp = [...history, '2026-11-23']
+  assert.deepEqual(confirmedNoContactProgress(caughtUp, '2026-11-24'), { total: 25, recordedToday: false })
+  const todayConfirmed = [...caughtUp, '2026-11-24']
+  assert.deepEqual(confirmedNoContactProgress(todayConfirmed, '2026-11-24'), { total: 26, recordedToday: true })
+  assert.equal(calculateStreaks(['2026-11-22', '2026-11-24'], '2026-11-24').currentStreak, 1)
+  assert.equal(history.length, 24, 'deriving the prompt never records dates')
+})
+
+test('confirmed progress ignores duplicate, invalid and future dates and retains non-consecutive history', () => {
+  assert.deepEqual(confirmedNoContactProgress(['2026-01-01', '2026-11-24', '2026-11-24', 'bad', '2026-02-30', '2026-11-25'], '2026-11-24'), { total: 2, recordedToday: true })
+  assert.deepEqual(confirmedNoContactProgress(['2026-11-24'], null), { total: 0, recordedToday: false })
+})
+
+test('catch-up never invents initial history and still offers a gap when today is already confirmed', () => {
+  for (const dates of [[], ['bad', '2026-11-25'], ['2026-11-24'], ['2026-11-23', '2026-11-24']]) {
+    assert.deepEqual(missingNoContactDates(dates, '2026-11-24'), [])
+  }
+  assert.deepEqual(missingNoContactDates(['2026-11-21', '2026-11-24'], '2026-11-24'), ['2026-11-22', '2026-11-23'])
+  assert.deepEqual(missingNoContactDates(['2024-02-28'], '2024-03-02'), ['2024-02-29', '2024-03-01'])
+  const longGap = missingNoContactDates(['2024-01-01'], '2026-11-24')
+  assert.equal(longGap.length, 366)
+  assert.equal(longGap[0], '2024-01-02')
+  assert.equal(longGap.at(-1), '2025-01-01')
 })
