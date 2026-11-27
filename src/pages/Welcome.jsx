@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { ArrowRight, BookOpen, Heart, Leaf, Sun } from 'lucide-react'
+import { ArrowRight, Leaf, Sun } from 'lucide-react'
 
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
@@ -10,19 +10,16 @@ import '../styles/Welcome.css'
 const moods = ['Sad', 'Angry', 'Relieved', 'Hopeful', 'Numb']
 const features = [
   {
-    icon: BookOpen,
-    title: 'Let the words out',
-    text: 'A private journal, your story, and letters you don’t have to send.',
+    title: 'Write in your own words',
+    text: 'Keep journal entries, your story and unsent letters together. Read them again or edit when you choose.',
   },
   {
-    icon: Heart,
-    title: 'Meet yourself where you are',
-    text: 'Daily encouragement and mood check-ins, even on the difficult days.',
+    title: 'Notice how your days feel',
+    text: 'Record a mood or read past check-ins. Sharing how you feel is always optional.',
   },
   {
-    icon: Leaf,
-    title: 'Make it your journey',
-    text: 'Choose every goal that matters to you, and build a gentle check-in habit.',
+    title: 'Choose what matters to you',
+    text: 'Choose personal goals and confirm no-contact days, including days before you joined Closure.',
   },
 ]
 
@@ -47,10 +44,9 @@ export default function Welcome() {
       <main id="main" className="welcome-main">
         <section aria-labelledby="welcome-title" className="welcome-hero">
           <div>
-            <p className="welcome-eyebrow">A little space for you</p>
             <h1 id="welcome-title" className="welcome-title">
               After the ending,<br />
-              there’s still <em className="welcome-title-emphasis">you.</em>
+              there’s still you.
             </h1>
             <p className="welcome-description">
               A gentle space to process a breakup, put your feelings into words,
@@ -58,7 +54,7 @@ export default function Welcome() {
             </p>
             <div className="welcome-actions">
               <Button onClick={() => navigate('/signup')}>
-                Begin your journey
+                Create an account
                 <ArrowRight size={17} aria-hidden="true" />
               </Button>
               <a href="#preview" className="welcome-preview-link">Take a look inside</a>
@@ -105,12 +101,11 @@ export default function Welcome() {
         </section>
 
         <section aria-labelledby="space-title" className="welcome-features">
-          <h2 id="space-title" className="welcome-section-title">Room for your own kind of progress.</h2>
-          <p className="welcome-section-description">A little support, one day at a time.</p>
+          <h2 id="space-title" className="welcome-section-title">A place for your words and your days.</h2>
+          <p className="welcome-section-description">Use what helps. Leave the rest for another day.</p>
           <div className="welcome-feature-grid">
-            {features.map(({ icon: Icon, title, text }) => (
+            {features.map(({ title, text }) => (
               <article key={title}>
-                <Icon size={22} className="welcome-feature-icon" aria-hidden="true" />
                 <h3 className="welcome-subheading">{title}</h3>
                 <p className="welcome-feature-description">{text}</p>
               </article>

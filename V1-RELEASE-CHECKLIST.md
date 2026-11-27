@@ -55,3 +55,18 @@ Final command results for this pass:
 - Instructions/status: `supabase/LOCAL-TESTING.md`, `V1-RELEASE-CHECKLIST.md`, `COMMUNITY-SETUP.md`, `QA-CHECKLIST.md`, `PWA-VERIFICATION.md`, `README.md`.
 
 The working tree also contains the earlier Community A–C files. They were preserved, not reverted or pushed by this pass. No new packages were installed.
+
+
+## Design and privacy checklist — 27 November 2026
+
+Use the owner's screenshot guidelines as a review checklist, not a template for a wholesale redesign. The screenshots' obscured text has not been reconstructed.
+
+- Keep Newsreader headings at regular weight and DM Sans body text. Use the shared spacing and colour tokens, clear focus indicators, readable text and labelled controls. Keep functional navigation icons; avoid decorative icons repeated beside every paragraph.
+- Prefer specific descriptions of existing features and clear action labels. No fake reviews, invented statistics, guaranteed recovery claims or urgency copy.
+- Avoid gradient text, purple/blue decorative gradients, glass panels, cursor effects, scroll-reveal animations and fading hover controls. Dark photo overlays remain for readable text. Welcome's repeated feature icons, headline badge and italic accent have been removed; its feature list is now text-led.
+- Story buttons explicitly use transparent backgrounds, rather than browser button colours, and the progress segments remove native button borders. Welcome-back reason buttons use theme-aware surfaces. Contrast tests cover the sage and clay story panels in both themes.
+- The Privacy page explains device storage, the public offline cache and the fact that daily story views and optional absence answers are not recorded. No advertising/page-view analytics or third-party social embeds were found in the current frontend code. Provider operational logging is not claimed absent.
+- Owner work still open: identify the actual operator and public contact; supply the feedback form; decide and review Terms and applicable privacy requirements for the intended audience and launch locations. This code review is not legal approval. Do not invent business details, age rules, support staffing or retention commitments.
+- Image-rights verification is still open: the repository includes the scenic PNG/WebP but this review did not establish provenance, permission or licence. Record the source and permitted use before claiming it is cleared. Font and icon dependencies have package licence files; those are not proof of image rights.
+- Cookie/consent requirements have not been determined. Do not add a pretend consent banner or claim legal compliance from a checklist. Reassess before introducing analytics, advertising or new external embeds.
+- These changes still need real-phone and screen-reader review. Automated token contrast and UI tests do not establish complete accessibility or legal compliance.

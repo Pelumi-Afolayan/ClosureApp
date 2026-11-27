@@ -13,7 +13,7 @@ test('light/dark token text pairs and photo text meet AA normal-text contrast', 
   const [light,dark] = css.split(':root[data-theme="dark"]')
   function tokens(source) { return Object.fromEntries([...source.matchAll(/--([a-z0-9-]+):\s*(#[a-f0-9]{3,6});/g)].map(match=>[match[1],match[2]])) }
   for (const palette of [tokens(light),tokens(dark)]) {
-    for (const [text,background] of [['ink','paper'],['ink','surface'],['text-muted','paper'],['text-muted','surface'],['sage-800','sage-100'],['clay-600','clay-100'],['danger','danger-surface'],['on-primary','sage-600']]) {
+    for (const [text,background] of [['ink','paper'],['ink','surface'],['ink','sage-100'],['ink','clay-100'],['text-muted','paper'],['text-muted','surface'],['sage-800','sage-100'],['clay-600','clay-100'],['danger','danger-surface'],['on-primary','sage-600']]) {
       assert.ok(contrast(palette[text],palette[background])>=4.5, `${text} on ${background}`)
     }
   }

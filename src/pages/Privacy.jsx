@@ -14,6 +14,13 @@ export default function Privacy({ signedIn = false }) {
           <p>Opening Closure while signed in records an app-visit date. No-contact dates are saved only when you confirm them. The tracker does not read your messages or monitor whether you contact anyone.</p>
           <p>If you enable reminders, we also save a browser push subscription, a device identifier and your chosen reminder time so a reminder can reach that device. Your browser keeps a sign-in session so you can stay signed in. While you write, unsaved drafts are kept in a separate device-only database. They are never synced or put in the public offline cache. Closure does not encrypt these local drafts; anyone who can access your browser profile may be able to read them. Drafts are removed after saving, explicit discard, sign-out or account deletion on this device. Browser storage limits, a full disk or device-data cleanup can remove drafts.</p>
         </section>
+        <section aria-labelledby="privacy-device">
+          <h2 id="privacy-device">What stays on this device</h2>
+          <p>Closure uses browser storage to remember your sign-in session and colour theme. If you enable reminders, the browser also keeps a random device identifier so Settings can manage reminders on this device.</p>
+          <p>The offline app cache contains public app files, fonts and images. It does not contain your saved account data or writing. Unsaved writing drafts use the separate device-only storage described above.</p>
+          <p>The app does not include advertising trackers, page-view analytics or embedded social feeds. Hosting, sign-in and notification providers may process technical requests needed to run their services; this page does not promise that those providers keep no logs.</p>
+          <p>The For today slides do not record which slides you view. An optional answer about why you were away stays on that screen and is not saved or sent. No-contact dates you choose to confirm are saved to your account.</p>
+        </section>
         <section aria-labelledby="privacy-access">
           <h2 id="privacy-access">Who can access your writing</h2>
           <p>The app is designed to let each signed-in person access their own saved data. Other people using Closure cannot browse your writing through the app.</p>
